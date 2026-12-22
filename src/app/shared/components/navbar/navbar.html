@@ -1,1 +1,93 @@
-<p>navbar works!</p>
+<header class="navbar">
+  <!-- Nav desktop -->
+  <nav class="navbar__desktop" aria-label="Navegación principal">
+    <ng-container [ngTemplateOutlet]="navigationLinks" />
+
+    <a class="navbar__logo" routerLink="/" aria-label="Le Bastardo, inicio">
+      <img src="/images/logo/Logo-principal-Negro.png" alt="Le Bastardo" />
+    </a>
+
+    <div class="navbar__actions">
+      <!-- Icono usuario -->
+      <a routerLink="/login" class="navbar__icon" aria-label="Acceso de usuario"></a>
+
+      <!-- Icono carrito -->
+      <a routerLink="/cart" class="navbar__icon" aria-label="Ver carrito"> </a>
+    </div>
+  </nav>
+
+  <!-- Navegación móvil -->
+  <nav class="navbar__mobile" aria-label="Navegación móvil">
+    <a class="navbar__logo" routerLink="/" aria-label="Le Bastardo, inicio">
+      <img src="/images/logo/Logo-principal-Negro.png" alt="Le Bastardo" />
+    </a>
+
+    <button
+      class="navbar__menu-button"
+      type="button"
+      (click)="toggleMenu()"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Menú móvil -->
+@if (isMenuOpen) {
+  <aside class="mobile-menu" id="mobile-menu">
+    <header class="mobile-menu__header">
+      <span class="mobile-menu__label">LE BASTARDO</span>
+
+      <button
+        type="button"
+        class="mobile-menu__close"
+        (click)="closeMenu()"
+        aria-label="Cerrar menú"
+      >
+        ✕
+      </button>
+    </header>
+
+    <ng-container [ngTemplateOutlet]="navigationLinks" />
+
+    <footer class="mobile-menu__footer">
+      <span>LE BASTARDO © 2026</span>
+
+      <a
+        routerLink="/login"
+        class="mobile-menu__login"
+        (click)="closeMenu()"
+        aria-label="Acceder a mi cuenta"
+      >
+        <!-- Icono usuario -->
+      </a>
+    </footer>
+  </aside>
+}
+
+<!-- Enlaces reutilizables -->
+<ng-template #navigationLinks>
+  <nav class="navbar__links" aria-label="Secciones">
+    <a
+      routerLink="/"
+      (click)="closeMenu()"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >INICIO</a
+    >
+
+    <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="is-active">MENÚ</a>
+
+    <a routerLink="/crea-tu-taco" (click)="closeMenu()" routerLinkActive="is-active">
+      CREA TU TACO
+    </a>
+
+    <a routerLink="/reservas" (click)="closeMenu()" routerLinkActive="is-active">RESERVAR</a>
+
+    <a routerLink="/cart" (click)="closeMenu()" routerLinkActive="is-active">CARRITO</a>
+  </nav>
+</ng-template>
