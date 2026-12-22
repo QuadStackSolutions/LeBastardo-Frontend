@@ -6,6 +6,8 @@
 }
 
 .navbar {
+  position: relative;
+  z-index: 100;
   padding: var(--spacing-xs);
   background: var(--color-black);
   border-bottom: 1px solid rgb(255 255 255 / 8%);
@@ -44,40 +46,58 @@
 
 /* Botón hamburguesa */
 
-.navbar__menu-button,
-.mobile-menu__close {
+.navbar__menu-button {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 0;
-  background: transparent;
-  color: var(--color-cream);
-  cursor: pointer;
-}
-
-.navbar__menu-button {
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.3125rem;
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
   border: 1px solid rgb(255 255 255 / 25%);
   border-radius: 50%;
+  background: transparent;
+  color: var(--color-cream);
+  cursor: pointer;
   transition:
-    border-color 0.25s ease,
-    color 0.25s ease;
+    border-color 0.3s ease,
+    color 0.3s ease;
+
+  span {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.125rem;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+  }
+
+  span:first-child {
+    transform: translate(-50%, calc(-50% - 4px));
+  }
+
+  span:last-child {
+    transform: translate(-50%, calc(-50% + 4px));
+  }
+
+  &.is-open {
+    border-color: var(--color-red);
+    color: var(--color-red);
+
+    span:first-child {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    span:last-child {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+  }
 
   &:hover {
     border-color: var(--color-red);
     color: var(--color-red);
-  }
-
-  span {
-    width: 1.125rem;
-    height: 2px;
-    background: currentColor;
   }
 }
 
@@ -88,7 +108,7 @@
 .mobile-menu {
   position: fixed;
   inset: 0;
-  z-index: 101;
+  z-index: 99;
   display: flex;
   flex-direction: column;
   padding: var(--spacing-lg);
@@ -141,19 +161,6 @@
 
 /* Cabecera y pie del menú */
 
-.mobile-menu__header {
-  display: flex;
-  align-items: center;
-  justify-content: right;
-}
-.mobile-menu__close {
-  width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid rgb(255 255 255 / 25%);
-  border-radius: 50%;
-  font-size: 1.25rem;
-}
-
 .mobile-menu__footer {
   display: flex;
   align-items: center;
@@ -167,7 +174,6 @@
 .mobile-menu__login {
   margin-left: auto;
 }
-.mobile-menu__header,
 .mobile-menu__footer {
   position: relative;
   z-index: 1;

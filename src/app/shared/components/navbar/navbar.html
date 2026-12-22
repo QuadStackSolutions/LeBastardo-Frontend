@@ -51,6 +51,7 @@
       class="navbar__menu-button"
       type="button"
       (click)="toggleMenu()"
+      [class.is-open]="isMenuOpen"
       [attr.aria-expanded]="isMenuOpen"
       aria-controls="mobile-menu"
       [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
@@ -64,16 +65,6 @@
 <!-- Menú móvil -->
 @if (isMenuOpen) {
   <aside class="mobile-menu" id="mobile-menu">
-    <header class="mobile-menu__header">
-      <button
-        type="button"
-        class="mobile-menu__close"
-        (click)="closeMenu()"
-        aria-label="Cerrar menú"
-      >
-        ✕
-      </button>
-    </header>
 
     <ng-container [ngTemplateOutlet]="navigationLinks" />
 
