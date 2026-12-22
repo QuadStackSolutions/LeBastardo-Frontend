@@ -1,0 +1,26 @@
+:root {
+  // Brand colors
+  --color-red: #E21B15;
+  --color-black: #120F0F;
+  --color-cream: #F0EDE3;
+  --color-white: #FFFFFF;
+
+  // Interaction colors
+  --color-button-hover: #B81712;
+  --color-button-active: #86110D;
+  --color-button-disabled: #51403E;
+
+  // Typography
+  --font-primary: 'Gotham', sans-serif;
+  --font-secondary: 'Rockville Solid', cursive;
+
+  // Basic spacing
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+
+  // Layout
+  --container-width: 1200px;
+}
