@@ -32,6 +32,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Gotham Black Italic';
+  src: url('/fonts/gotham/Gotham/gotham_blackitalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* Rockville Solid */
 @font-face {
   font-family: 'Rockville Solid';

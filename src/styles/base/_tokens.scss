@@ -1,14 +1,14 @@
 :root {
   // Brand colors
-  --color-red: #E21B15;
-  --color-black: #120F0F;
-  --color-cream: #F0EDE3;
-  --color-white: #FFFFFF;
+  --color-red: #e21b15;
+  --color-black: #120f0f;
+  --color-cream: #f0ede3;
+  --color-white: #ffffff;
 
   // Interaction colors
-  --color-button-hover: #B81712;
-  --color-button-active: #86110D;
-  --color-button-disabled: #51403E;
+  --color-button-hover: #b81712;
+  --color-button-active: #86110d;
+  --color-button-disabled: #51403e;
 
   // Typography
   --font-primary: 'Gotham', sans-serif;
@@ -18,13 +18,14 @@
   --font-medium: 'Gotham Medium', sans-serif;
   --font-bold: 'Gotham Bold', sans-serif;
   --font-black: 'Gotham Black', sans-serif;
+  --font-black-italic: 'Gotham Black Italic', sans-serif;
 
   // Basic spacing
-  --spacing-xs: 4px;
-  --spacing-sm: 8px;
-  --spacing-md: 16px;
-  --spacing-lg: 24px;
-  --spacing-xl: 32px;
+  --spacing-xs: 0.5rem; // 8px
+  --spacing-sm: 1rem; // 16px
+  --spacing-md: 2rem; // 32px
+  --spacing-lg: 2.5rem; // 40px
+  --spacing-xl: 3rem; // 48px
 
   // Layout
   --container-width: 1200px;

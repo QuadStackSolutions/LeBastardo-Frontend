@@ -9,10 +9,35 @@
 
     <div class="navbar__actions">
       <!-- Icono usuario -->
-      <a routerLink="/login" class="navbar__icon" aria-label="Acceso de usuario"></a>
+      <a routerLink="/login" class="navbar__icon" aria-label="Acceso de usuario">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      </a>
 
       <!-- Icono carrito -->
-      <a routerLink="/cart" class="navbar__icon" aria-label="Ver carrito"> </a>
+      <a routerLink="/cart" class="navbar__icon" aria-label="Ver carrito">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6" />
+          <circle cx="10" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </svg>
+      </a>
     </div>
   </nav>
 
@@ -40,8 +65,6 @@
 @if (isMenuOpen) {
   <aside class="mobile-menu" id="mobile-menu">
     <header class="mobile-menu__header">
-      <span class="mobile-menu__label">LE BASTARDO</span>
-
       <button
         type="button"
         class="mobile-menu__close"
@@ -55,7 +78,9 @@
     <ng-container [ngTemplateOutlet]="navigationLinks" />
 
     <footer class="mobile-menu__footer">
-      <span>LE BASTARDO © 2026</span>
+      <a class="mobile-menu__brand" routerLink="/" aria-label="Le Bastardo, inicio">
+        <img src="/images/logo/Isotipo_positivo_Blanco.png" alt="Le Bastardo" />
+      </a>
 
       <a
         routerLink="/login"
@@ -63,7 +88,17 @@
         (click)="closeMenu()"
         aria-label="Acceder a mi cuenta"
       >
-        <!-- Icono usuario -->
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
       </a>
     </footer>
   </aside>
@@ -71,7 +106,7 @@
 
 <!-- Enlaces reutilizables -->
 <ng-template #navigationLinks>
-  <nav class="navbar__links" aria-label="Secciones">
+  <nav class="navbar__links" aria-label="Navegación principal">
     <a
       routerLink="/"
       (click)="closeMenu()"
@@ -80,7 +115,7 @@
       >INICIO</a
     >
 
-    <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="is-active">MENÚ</a>
+    <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="is-active">CARTA</a>
 
     <a routerLink="/crea-tu-taco" (click)="closeMenu()" routerLinkActive="is-active">
       CREA TU TACO
@@ -88,6 +123,6 @@
 
     <a routerLink="/reservas" (click)="closeMenu()" routerLinkActive="is-active">RESERVAR</a>
 
-    <a routerLink="/cart" (click)="closeMenu()" routerLinkActive="is-active">CARRITO</a>
+    <a routerLink="/cart" (click)="closeMenu()" routerLinkActive="is-active">HACER PEDIDO</a>
   </nav>
 </ng-template>
