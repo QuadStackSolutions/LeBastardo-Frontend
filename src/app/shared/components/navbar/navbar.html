@@ -1,0 +1,126 @@
+<header class="navbar">
+  <!-- Nav desktop -->
+  <nav class="navbar__desktop" aria-label="Navegación principal">
+    <ng-container [ngTemplateOutlet]="navigationLinks" />
+
+    <a class="navbar__logo" routerLink="/" aria-label="Le Bastardo, inicio">
+      <img src="/images/logo/Logo-principal-Negro.png" alt="Le Bastardo" />
+    </a>
+
+    <div class="navbar__actions">
+      <!-- Icono usuario -->
+      <a
+        routerLink="/login"
+        class="navbar__icon icon-btn icon-btn--primary icon-btn--md"
+        aria-label="Acceso de usuario"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      </a>
+
+      <!-- Icono carrito -->
+      <a
+        routerLink="/cart"
+        class="navbar__icon icon-btn icon-btn--primary icon-btn--md"
+        aria-label="Ver carrito"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6" />
+          <circle cx="10" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </svg>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Navegación móvil -->
+  <nav class="navbar__mobile" aria-label="Navegación móvil">
+    <a class="navbar__logo" routerLink="/" aria-label="Le Bastardo, inicio">
+      <img src="/images/logo/Logo-principal-Negro.png" alt="Le Bastardo" />
+    </a>
+
+    <button
+      class="navbar__menu-button"
+      type="button"
+      (click)="toggleMenu()"
+      [class.is-open]="isMenuOpen"
+      [attr.aria-expanded]="isMenuOpen"
+      aria-controls="mobile-menu"
+      [attr.aria-label]="isMenuOpen ? 'Cerrar menú' : 'Abrir menú'"
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<!-- Menú móvil -->
+@if (isMenuOpen) {
+  <aside class="mobile-menu" id="mobile-menu">
+    <ng-container [ngTemplateOutlet]="navigationLinks" />
+
+    <footer class="mobile-menu__footer">
+      <a class="mobile-menu__brand" routerLink="/" aria-label="Le Bastardo, inicio">
+        <img src="/images/logo/Isotipo_positivo_Blanco.png" alt="Le Bastardo" />
+      </a>
+
+      <a
+        routerLink="/login"
+        class="mobile-menu__login icon-btn icon-btn--primary icon-btn--md"
+        (click)="closeMenu()"
+        aria-label="Acceder a mi cuenta"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 21a8 8 0 0 1 16 0" />
+        </svg>
+      </a>
+    </footer>
+  </aside>
+}
+
+<!-- Enlaces reutilizables -->
+<ng-template #navigationLinks>
+  <nav class="navbar__links" aria-label="Navegación principal">
+    <a
+      routerLink="/"
+      (click)="closeMenu()"
+      routerLinkActive="is-active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      >INICIO</a
+    >
+
+    <a routerLink="/menu" (click)="closeMenu()" routerLinkActive="is-active">CARTA</a>
+
+    <a routerLink="/crea-tu-taco" (click)="closeMenu()" routerLinkActive="is-active">
+      CREA TU TACO
+    </a>
+
+    <a routerLink="/reservas" (click)="closeMenu()" routerLinkActive="is-active">RESERVAR</a>
+
+    <a routerLink="/cart" (click)="closeMenu()" routerLinkActive="is-active">HACER PEDIDO</a>
+  </nav>
+</ng-template>

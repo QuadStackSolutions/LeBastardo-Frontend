@@ -1,3 +1,10 @@
 import { Routes } from '@angular/router';
+import { StorefrontLayout } from './layouts/storefront-layout/storefront-layout';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    component: StorefrontLayout,
+    children: [ ],
+  },
+];

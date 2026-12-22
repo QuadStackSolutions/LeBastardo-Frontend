@@ -1,7 +1,7 @@
 
 /* Gotham */
 @font-face {
-  font-family: 'Gotham';
+  font-family: 'Gotham Book';
   src: url('/fonts/gotham/Gotham/gotham_book.otf') format('opentype');
   font-weight: 400;
   font-style: normal;
@@ -9,7 +9,7 @@
 }
 
 @font-face {
-  font-family: 'Gotham';
+  font-family: 'Gotham Medium';
   src: url('/fonts/gotham/Gotham/gotham_medium.otf') format('opentype');
   font-weight: 500;
   font-style: normal;
@@ -17,7 +17,7 @@
 }
 
 @font-face {
-  font-family: 'Gotham';
+  font-family: 'Gotham Bold';
   src: url('/fonts/gotham/Gotham/gotham_bold.otf') format('opentype');
   font-weight: 700;
   font-style: normal;
@@ -25,10 +25,18 @@
 }
 
 @font-face {
-  font-family: 'Gotham';
+  font-family: 'Gotham Black';
   src: url('/fonts/gotham/Gotham/gotham_black.otf') format('opentype');
   font-weight: 900;
   font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Gotham Black Italic';
+  src: url('/fonts/gotham/Gotham/gotham_blackitalic.otf') format('opentype');
+  font-weight: 400;
+  font-style: italic;
   font-display: swap;
 }
 
