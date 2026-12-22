@@ -9,7 +9,11 @@
 
     <div class="navbar__actions">
       <!-- Icono usuario -->
-      <a routerLink="/login" class="navbar__icon" aria-label="Acceso de usuario">
+      <a
+        routerLink="/login"
+        class="navbar__icon icon-btn icon-btn--primary icon-btn--md"
+        aria-label="Acceso de usuario"
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -24,7 +28,11 @@
       </a>
 
       <!-- Icono carrito -->
-      <a routerLink="/cart" class="navbar__icon" aria-label="Ver carrito">
+      <a
+        routerLink="/cart"
+        class="navbar__icon icon-btn icon-btn--primary icon-btn--md"
+        aria-label="Ver carrito"
+      >
         <svg
           viewBox="0 0 24 24"
           fill="none"
@@ -65,7 +73,6 @@
 <!-- Menú móvil -->
 @if (isMenuOpen) {
   <aside class="mobile-menu" id="mobile-menu">
-
     <ng-container [ngTemplateOutlet]="navigationLinks" />
 
     <footer class="mobile-menu__footer">
@@ -75,7 +82,7 @@
 
       <a
         routerLink="/login"
-        class="mobile-menu__login"
+        class="mobile-menu__login icon-btn icon-btn--primary icon-btn--md"
         (click)="closeMenu()"
         aria-label="Acceder a mi cuenta"
       >
